@@ -1,0 +1,19 @@
+# Ignorar carpetas de compilación si por error inicializás más arriba
+build/
+install/
+log/
+
+# Archivos de configuración de editores (VS Code, etc.)
+.vscode/
+.idea/
+*.user
+
+# Archivos temporales de Python y del sistema
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Archivos temporales de SolidWorks o respaldos
+~$*
+*.bak

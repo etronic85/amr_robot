@@ -1,0 +1,91 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="default">
+    <!-- Plugins requeridos para Gazebo Harmonic -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Iluminación y Suelo -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun</uri>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>
+    </include>
+
+    <!-- 1. PARED EXTERIOR NORTE -->
+    <model name="pared_norte">
+      <static>true</static>
+      <pose>0.0 4.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>10.0 0.2 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- 2. PARED EXTERIOR SUR -->
+    <model name="pared_sur">
+      <static>true</static>
+      <pose>0.0 -4.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>10.0 0.2 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- 3. PARED EXTERIOR ESTE (DERECHA) -->
+    <model name="pared_este">
+      <static>true</static>
+      <pose>5.0 0.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 8.0 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 8.0 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- 4. PARED EXTERIOR OESTE (IZQUIERDA) -->
+    <model name="pared_oeste">
+      <static>true</static>
+      <pose>-5.0 0.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 8.0 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 8.0 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- 5. DIVISION INTERNA VERTICAL (ARRIBA DERECHA) -->
+    <model name="pared_int_vertical">
+      <static>true</static>
+      <pose>1.5 2.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 3.0 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 3.0 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- 6. DIVISION INTERNA HORIZONTAL SUPERIOR (L-SHAPE) -->
+    <model name="pared_int_horiz_arriba">
+      <static>true</static>
+      <pose>-0.5 1.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.2 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.2 0.2 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- 7. DIVISION INTERNA HORIZONTAL INFERIOR -->
+    <model name="pared_int_horiz_abajo">
+      <static>true</static>
+      <pose>-0.5 -1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>7.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>7.0 0.2 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
