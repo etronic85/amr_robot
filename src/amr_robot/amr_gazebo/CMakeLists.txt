@@ -7,9 +7,9 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 
-# Instalar carpetas de mundos y launch
+# Instalar carpetas de mundos, mapas y launch
 install(
-  DIRECTORY launch worlds
+  DIRECTORY launch worlds maps config
   DESTINATION share/${PROJECT_NAME}
 )
 

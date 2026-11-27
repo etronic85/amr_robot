@@ -43,13 +43,19 @@ def generate_launch_description():
         output='screen'
     )
 
-    # 5. Puente Unificado (Motores + LiDAR + Reloj de Simulación)
+    # 5. Puente Unificado (Motores + LiDAR + Reloj + Odometría + TF)
     ros_gz_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         arguments=[
-            '/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
-            '/scan@sensor_msgs/msg/LaserScan@gz.msgs.LaserScan',
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+            '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
+            '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+            '/model/mi_robot/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
+        ],
+        remappings=[
+            ('/model/mi_robot/tf', '/tf'),
         ],
         output='screen'
     )
